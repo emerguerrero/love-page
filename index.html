@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ya sé que la respuesta es un no pero...</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px;
+}
+
+.red { background: #8B0000; color: white; }
+.white { background: white; color: black; }
+.black { background: black; color: white; }
+
+h1 { font-size: 3em; }
+p {
+    max-width: 850px;
+    font-size: 1.2em;
+    line-height: 1.7;
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1em;
+    border: none;
+    cursor: pointer;
+    background: black;
+    color: white;
+    border-radius: 8px;
+}
+
+button:hover { background: red; }
+
+.final-text {
+    font-size: 5em;
+    font-weight: bold;
+}
+
+/* Corazones */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: red;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0.7; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="section red">
+    <h1 class="fade">Ya sé que la respuesta es un no pero...</h1>
+</div>
+
+<div class="section white">
+    <p class="fade">
+    No esperaba sentir todo esto, y aun así aquí estoy…
+    pensando en ti más de lo que debería.
+    <br><br>
+    Quisiera seguir viendo el brillo de tus ojos cuando salgamos,
+    seguir hablando de cualquier cosa como si el tiempo no existiera.
+    <br><br>
+    Sé que puedo ser insistente con este tema… y lo siento,
+    pero es porque de verdad me importas.
+    </p>
+</div>
+
+<div class="section red">
+    <p class="fade">
+    Me gusta estar contigo.
+    Me gusta cómo me haces sentir, cómo sin darte cuenta
+    cambias mi día completo.
+    <br><br>
+    No sé si tú sientas lo mismo,
+    pero yo sí tengo ganas de intentar algo real contigo,
+    algo más que quedarnos en un “casi”.
+    <br><br>
+    No te prometo perfección,
+    pero sí ganas, tiempo y algo sincero.
+    </p>
+</div>
+
+<div class="section white">
+    <p class="fade">
+    También entiendo que tengas tus razones,
+    que tal vez no sea el momento o simplemente no soy lo que buscas.
+    <br><br>
+    Y aunque me duela,
+    lo respeto.
+    <br><br>
+    Pero no podía quedarme sin decirte todo esto…
+    sin intentar al menos una vez.
+    </p>
+</div>
+
+<div class="section red">
+    <p class="fade">
+    Me quedo con todo lo bonito:
+    tus besos, tus abrazos, tu sonrisa,
+    esos momentos que para ti tal vez fueron normales,
+    pero para mí significaron mucho.
+    <br><br>
+    Para mí siempre vas a ser alguien especial,
+    mi “perla”, incluso si tomamos caminos distintos.
+    </p>
+</div>
+
+<div class="section white">
+    <p class="fade">
+    No sé qué pase después de esto…
+    pero sí sé que no va a ser fácil olvidarte.
+    <br><br>
+    Aun así, quiero que estés bien,
+    que logres todo lo que quieres.
+    <br><br>
+    Y si algún día decides volver,
+    o simplemente quieres verme,
+    voy a estar.
+    <br><br>
+    Te quiero muchísimo, Little petal 🌹
+    </p>
+
+    <button onclick="playMusic()">Activar música 🎧</button>
+</div>
+
+<div class="section black">
+    <div class="final-text fade">TE QUIERO</div>
+</div>
+
+<iframe id="ytmusic" width="0" height="0" src="" frameborder="0" allow="autoplay"></iframe>
+
+<script>
+function playMusic() {
+    document.getElementById("ytmusic").src =
+    "https://www.youtube.com/embed/VIDEO_ID?autoplay=1&loop=1&playlist=VIDEO_ID";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
